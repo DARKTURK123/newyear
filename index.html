@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A letter for Hasti</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{height:100%}
+body{overflow:hidden;background:#101c3a;font-family:Fraunces,Georgia,serif}
+svg.scene{position:fixed;inset:0;width:100%;height:100%}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
+.stage{position:relative;height:100%;display:grid;place-items:center;padding:16px}
+#env{width:min(340px,88vw);height:220px;border:0;cursor:pointer;background:#b23a48;border-radius:10px;position:relative;box-shadow:0 24px 50px #0009;color:#fff;font:600 1rem Fraunces,serif}
+#env::before{content:"";position:absolute;left:0;right:0;top:0;height:125px;background:#962c3a;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+#env i{position:absolute;top:92px;left:calc(50% - 30px);width:60px;height:60px;border-radius:50%;background:#e9b949;font:normal 28px/60px serif;color:#7a1f2b}
+#env span{position:absolute;bottom:22px;left:0;right:0}
+#letter{display:none;width:min(520px,100%);max-height:100%;overflow:auto;background:#fffaf0;color:#27304d;text-align:center;padding:36px 28px;border-radius:200px 200px 14px 14px;border:6px double #1f5c4a;box-shadow:0 30px 70px #000a}
+h1{font:400 clamp(2.6rem,11vw,4rem)/1.15 "Great Vibes",cursive;color:#962c3a;margin-top:28px}
+h2{font-size:1.15rem;color:#1f5c4a;margin:8px 0 18px}
+p{line-height:1.8}
+.sign{font:400 2rem "Great Vibes",cursive;margin:14px 0}
+.sl{min-height:210px;animation:up .6s}#mute,.nav{border:1px solid #1f5c4a;background:none;color:#1f5c4a;border-radius:99px;padding:9px 20px;cursor:pointer;font:inherit}
+.open #env{display:none}.open #letter{display:block;animation:up .9s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(60px) scale(.94)}}
+.l{animation:tw 2s infinite alternate}.l:nth-of-type(odd){animation-delay:1s}
+@keyframes tw{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){canvas{display:none}*{animation:none!important}}
+#letter{background:radial-gradient(circle at top,#fff,#fdf1dc);outline:2px solid #e9b949;outline-offset:6px;max-height:92%}
+.sl{min-height:300px}.sl h1{margin-top:4px}.sl p{margin-top:14px;font-size:1.05rem}.ico{font-size:2.6rem;margin-top:14px}
+.track{height:4px;background:#1f5c4a22;border-radius:9px;margin:14px 70px 0}#bar{height:100%;width:10%;background:#e9b949;border-radius:9px;transition:width .4s}
+</style></head><body>
+<svg class="scene" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="300" cy="100" r="34" fill="#fbeec1"/><circle cx="314" cy="90" r="30" fill="#101c3a"/>
+<path d="M0 560Q110 500 220 560T400 540V700H0Z" fill="#c8d6ee"/>
+<g fill="#1f5c4a"><path d="M75 420 40 490h18L25 550h20L10 620h130l-35-70h20L92 490h18Z"/></g>
+<g fill="#ffd66b"><circle class="l" cx="72" cy="468" r="4"/><circle class="l" cx="58" cy="515" r="4"/><circle class="l" cx="90" cy="530" r="4"/><circle class="l" cx="45" cy="585" r="4"/><circle class="l" cx="80" cy="570" r="4"/><circle class="l" cx="110" cy="598" r="4"/></g>
+<path d="M270 550h100v80H270Z" fill="#5b3b4f"/><path d="M258 555l62-50 62 50Z" fill="#fff"/>
+<g fill="#ffd66b"><path class="l" d="M285 575h24v24h-24z"/><path d="M332 580h22v50h-22z"/></g>
+<path d="M0 630Q200 590 400 640V700H0Z" fill="#eef3fc"/>
+</svg>
+<canvas id="c"></canvas>
+<main class="stage" id="stage">
+<button id="env"><i>❄</i><span>Hasti, tap to open</span></button>
+<article id="letter"><div class="track"><div id="bar"></div></div>
+<section class="sl"><div class="ico">❄️</div><h1>Merry Christmas</h1><p>Hasti, here is a little winter postcard, filled with things you enjoy.</p><p>Get something warm to drink, and take your time.</p></section>
+<section class="sl" hidden><div class="ico">🎸</div><h1>Guitar</h1><p>Six strings and endless moods.</p><p>May every time you pick it up feel like play, never like homework.</p></section>
+<section class="sl" hidden><div class="ico">📖</div><h1>Books</h1><p>The smell of paper, a soft lamp and a story that won’t let go.</p><p>I wish you shelves full of good ones.</p></section>
+<section class="sl" hidden><div class="ico">💬</div><h1>Webtoons</h1><p>Great art, characters you care about and “just one more episode”.</p><p>May every cliffhanger be short.</p></section>
+<section class="sl" hidden><div class="ico">🎬</div><h1>Films</h1><p>Big screens and good snacks.</p><p>May you find films you want to think about for days, and some that are simply fun.</p></section>
+<section class="sl" hidden><div class="ico">🏮</div><h1>你好</h1><p>Every Chinese character is a small door.</p><p>加油! May the tones behave and the words stay with you.</p></section>
+<section class="sl" hidden><div class="ico">🌸</div><h1>Japan</h1><p>Cherry blossoms, quiet temples and tiny bookshops.</p><p>I hope you walk those streets one day.</p></section>
+<section class="sl" hidden><div class="ico">🍁</div><h1>Canada</h1><p>Red leaves, blue lakes and fresh snow.</p><p>May this trip find its way onto your list of memories.</p></section>
+<section class="sl" hidden><div class="ico">🌟</div><h1>2027</h1><p>Good health, calm days, brave ideas and many small reasons to smile.</p><p>Happy New Year, Hasti.</p><div class="sign">Mahdiyar</div></section>
+<p style="margin:14px 0"><button class="nav" id="prev">Back</button> <button class="nav" id="next">Next</button> <span id="num" style="margin:0 8px">1 / 9</span></p>
+<div style="margin-top:12px;font-size:.9rem;color:#1f5c4a">Made with ❤️</div>
+</article>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$("env").onclick=()=>{$("stage").classList.add("open")};
+let n=0;const L=document.querySelectorAll(".sl");
+const show=k=>{L[n].hidden=true;n=(k+L.length)%L.length;L[n].hidden=false;$("num").textContent=(n+1)+" / "+L.length;$("bar").style.width=(n+1)/L.length*100+"%";$("next").textContent=n==L.length-1?"Start again":"Next";$("letter").scrollTop=0};
+$("next").onclick=()=>show(n+1);$("prev").onclick=()=>show(Math.max(n-1,0));
+const c=$("c"),x=c.getContext("2d");
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+const S=Array.from({length:110},()=>[Math.random(),Math.random(),Math.random()*2.5+.8]);
+(function f(){x.clearRect(0,0,c.width,c.height);x.fillStyle="#fffc";
+S.forEach(s=>{s[1]=(s[1]+s[2]*.0005)%1;x.beginPath();x.arc(s[0]*c.width+Math.sin(s[1]*14+s[2])*14,s[1]*c.height,s[2],0,7);x.fill()});
+requestAnimationFrame(f)})();
+</script></body></html>
